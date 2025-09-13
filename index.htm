@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="icon"
+      href="https://img.icons8.com/?size=100&id=56576&format=png&color=000000"
+    />
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <div id="container">
+      <section id="quiz-section">
+      <h2>Quiz</h2>
+      <form id="quiz-form">
+        <div class="quiz-question">
+          <p id="question"></p>
+          <div id="oti-section"></div>
+        </div>
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+    <div id="selected"></div>
+    <div id="quiz-result"></div>
+    <div id="score"></div>
+    </div>
+    
+  </body>
+  <script>
+    const quizData = [
+      {
+        question: "What is the capital of France?",
+        options: ["Berlin", "Madrid", "Paris", "Rome"],
+        correct: "Paris",
+      },
+      {
+        question: "Which planet is known as the Red Planet?",
+        options: ["Earth", "Mars", "Jupiter", "Venus"],
+        correct: "Mars",
+      },
+      {
+        question: "Who wrote 'Hamlet'?",
+        options: [
+          "Charles Dickens",
+          "William Shakespeare",
+          "Mark Twain",
+          "Jane Austen",
+        ],
+        correct: "William Shakespeare",
+      },
+      {
+        question: "What is the largest ocean on Earth?",
+        options: [
+          "Atlantic Ocean",
+          "Indian Ocean",
+          "Arctic Ocean",
+          "Pacific Ocean",
+        ],
+        correct: "Pacific Ocean",
+      },
+      {
+        question: "Which element has the chemical symbol 'O'?",
+        options: ["Gold", "Oxygen", "Silver", "Iron"],
+        correct: "Oxygen",
+      },
+    ];
+
+    const question = document.getElementById("question");
+
+    let index = 0;
+    let score = 0;
+
+    function quizAccess(arr) {
+      let questions = arr[index].question;
+      let options = arr[index].options;
+      question.textContent = questions;
+
+      options.forEach((val) => {
+        const inputValue = document.createElement("label");
+        inputValue.innerHTML = `<input type = "radio" answer = "${arr[index].correct}" name = "project"  class = "opt-val" value = "${val}" >${val}<br>`;
+        document.getElementById("oti-section").appendChild(inputValue);
+      });
+    }
+
+    quizAccess(quizData);
+
+    let value 
+    const form = document.getElementById("quiz-form");
+    const selected = document.getElementById("selected");
+    const optval = document.querySelectorAll(".opt-val");
+    const optiSection = document.getElementById("oti-section");
+    const resScore = document.getElementById("score")
+     optval.forEach((val) => {
+      val.addEventListener("click", (e) => {
+        selected.textContent = `You Selected : ${e.target.defaultValue}`;
+        value = val.getAttribute("value")
+        console.log(value)
+      });
+    });
+
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      let isChecked = false
+
+      optval.forEach((val)=>{
+        if(val.checked){
+          isChecked = true
+        }
+      })
+
+      if(!isChecked){
+        alert("PLEASE SELECT YOUR ANSWER")
+        return
+      }
+
+
+      const correct = quizData[index].correct;
+      const ans = form
+      if (correct === value) {
+        score++
+        resScore.textContent = `YOUR SCORE: ${score}/${quizData.length}`
+        document.getElementById("quiz-result").textContent = `CORRECT`;
+        value = ``
+        optval.forEach((val) => {
+          selected.textContent = ``;
+          val.disabled = true;
+        });
+      } else {
+         console.log(isChecked)
+        document.getElementById("quiz-result").textContent = `WRONG ANSWER Correct Answer is : ${correct}`;
+        value = ``
+        optval.forEach((val) => {
+          selected.textContent = ``;
+          val.disabled = true;
+        });
+       
+      }
+      setTimeout(function () {
+        isChecked = false
+        console.log(isChecked)
+        optiSection.innerHTML = ``;
+        document.getElementById("quiz-result").textContent = ``;
+
+        index++;
+        
+        if(index === quizData.length){
+          document.querySelector("section").style.display = "none"
+          selected.textContent = `QUIZ COMPLETED`;
+          document.querySelector("#quiz-result").textContent = "THANKS FOR COMPLETED THIS QUIZ"
+        }
+        quizAccess(quizData);
+
+        const optval = document.querySelectorAll(".opt-val");
+        optval.forEach((val) => {
+          val.addEventListener("click", (e) => {
+            selected.textContent = `You Selected : ${e.target.defaultValue}`;
+             value = val.getAttribute("value")
+          });
+        });
+      }, 3000);
+
+      
+    });
+
+
+    
+
+    
+
+    console.log(resScore)
+
+    
+  </script>
+</html>

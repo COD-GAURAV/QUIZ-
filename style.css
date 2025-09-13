@@ -1,0 +1,48 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#container{
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 5px;
+}
+
+section{
+    height: 300px;
+    width: 341px;
+    padding: 20px 20px;
+    background-color: palegoldenrod;
+    border-radius: 5px;
+}
+
+#quiz-section , .quiz-question{
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+h2{
+    text-align: center;
+}
+
+#oti-section{
+     display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+#quiz-form{
+    height: 50%;
+}
+
+
+button{
+    margin-top: 20px;
+    padding: 10px 20px;
+}
