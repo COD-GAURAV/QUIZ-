@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>QUIZ</title>
     <link
       rel="icon"
       href="https://img.icons8.com/?size=100&id=56576&format=png&color=000000"
@@ -26,6 +26,7 @@
     <div id="selected"></div>
     <div id="quiz-result"></div>
     <div id="score"></div>
+    <div id="ending"></div>
     </div>
     
   </body>
@@ -66,6 +67,32 @@
         options: ["Gold", "Oxygen", "Silver", "Iron"],
         correct: "Oxygen",
       },
+
+      {
+        question: "Which company developed JavaScript?",
+        options: ["Netscape", "Microsoft", "Google", "Apple"],
+        correct: "Netscape",
+      },
+      {
+        question: "Which symbol is used for single-line comments in JavaScript?",
+        options: ["<!--", "//", "#", "/*"],
+        correct: "//",
+      },
+      {
+        question: "What is the output of: console.log(typeof null);",
+        options: ["'null'", "'object'", "'undefined'", "'number'"],
+        correct: "'object'",
+      },
+      {
+        question: "Which method is used to convert a JSON string into a JavaScript object?",
+        options: ["JSON.parse()", "JSON.stringify()", "parseJSON()", "toObject()"],
+        correct: "JSON.parse()",
+      },
+      {
+        question: "Which keyword is used to declare a constant in JavaScript?",
+        options: ["let", "var", "const", "static"],
+        correct: "const",
+      },
     ];
 
     const question = document.getElementById("question");
@@ -76,11 +103,11 @@
     function quizAccess(arr) {
       let questions = arr[index].question;
       let options = arr[index].options;
-      question.textContent = questions;
+      question.textContent = `Q${index + 1}. ${questions}`;
 
       options.forEach((val) => {
         const inputValue = document.createElement("label");
-        inputValue.innerHTML = `<input type = "radio" answer = "${arr[index].correct}" name = "project"  class = "opt-val" value = "${val}" >${val}<br>`;
+        inputValue.innerHTML = ` <input type = "radio" answer = "${arr[index].correct}" name = "project" required  class = "opt-val" value = "${val}" >${val}<br>`;
         document.getElementById("oti-section").appendChild(inputValue);
       });
     }
@@ -102,37 +129,31 @@
     });
 
 
+  
+  
+
+
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-
-      let isChecked = false
-
-      optval.forEach((val)=>{
-        if(val.checked){
-          isChecked = true
-        }
-      })
-
-      if(!isChecked){
-        alert("PLEASE SELECT YOUR ANSWER")
-        return
-      }
-
 
       const correct = quizData[index].correct;
       const ans = form
       if (correct === value) {
         score++
         resScore.textContent = `YOUR SCORE: ${score}/${quizData.length}`
-        document.getElementById("quiz-result").textContent = `CORRECT`;
+        document.getElementById("quiz-result").textContent = `CORRECT ANSWER`;
+        document.getElementById("quiz-result").classList.remove("red")
+        document.getElementById("quiz-result").classList.add("green");
         value = ``
         optval.forEach((val) => {
           selected.textContent = ``;
           val.disabled = true;
         });
       } else {
-         console.log(isChecked)
+        resScore.textContent = `YOUR SCORE: ${score}/${quizData.length}`
         document.getElementById("quiz-result").textContent = `WRONG ANSWER Correct Answer is : ${correct}`;
+        document.getElementById("quiz-result").classList.remove("green")
+        document.getElementById("quiz-result").classList.add("red")
         value = ``
         optval.forEach((val) => {
           selected.textContent = ``;
@@ -141,27 +162,28 @@
        
       }
       setTimeout(function () {
-        isChecked = false
-        console.log(isChecked)
         optiSection.innerHTML = ``;
         document.getElementById("quiz-result").textContent = ``;
-
+        
         index++;
         
         if(index === quizData.length){
           document.querySelector("section").style.display = "none"
-          selected.textContent = `QUIZ COMPLETED`;
-          document.querySelector("#quiz-result").textContent = "THANKS FOR COMPLETED THIS QUIZ"
+          document.getElementById("ending").style.textAlign = `center`;
+          document.getElementById("ending").innerHTML = `QUIZ COMPLETED<br> THANKS FOR COMPLETED THIS QUIZ`;
+          document.getElementById("ending").classList.add(`result`);
+          
         }
         quizAccess(quizData);
-
+        
         const optval = document.querySelectorAll(".opt-val");
         optval.forEach((val) => {
           val.addEventListener("click", (e) => {
             selected.textContent = `You Selected : ${e.target.defaultValue}`;
-             value = val.getAttribute("value")
+            value = val.getAttribute("value")
           });
         });
+        
       }, 3000);
 
       
